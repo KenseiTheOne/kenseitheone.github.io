@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kensei — Work</title>
+    <meta name="description" content="Games, tools and libraries by Kensei: Unity games, an ECS engine, game VFX and AI developer tools." />
+    <meta name="theme-color" content="#05060b" />
+    <link rel="canonical" href="https://kenseitheone.github.io/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Link previews (Telegram, Discord, X, LinkedIn). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kensei" />
+    <meta property="og:title" content="Kensei — Work" />
+    <meta property="og:description" content="Games, tools and libraries by Kensei." />
+    <meta property="og:url" content="https://kenseitheone.github.io/" />
+    <meta property="og:image" content="https://kenseitheone.github.io/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="mode-gallery">
+    <canvas id="gl" aria-label="Projects arranged on a 3D spiral" role="img"></canvas>
+    <noscript>
+      <!-- Filled at build time from src/projects.js (vite.config.js), for crawlers and visitors without JavaScript. -->
+      <!--PROJECTS-->
+    </noscript>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <div id="loader" aria-hidden="true">
+      <div class="loader-ring"><span id="loaderCount">00</span></div>
+      <span class="loader-label">Kensei / Work</span>
+    </div>
+
+    <header class="hud top">
+      <a class="logo" href="#" aria-label="Kensei">KENSEI<sup>®</sup></a>
+      <nav class="pill" aria-label="Main">
+        <button data-view="gallery" class="active">Work</button>
+        <i></i>
+        <button data-view="list">List</button>
+        <i></i>
+        <button id="aboutBtn">Info</button>
+        <i></i>
+        <a href="https://github.com/KenseiTheOne" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <aside class="side-filters">
+      <p class="eyebrow">What are you after?</p>
+      <ul id="filters"></ul>
+    </aside>
+
+    <section id="caption">
+      <div class="stack" id="stack"></div>
+      <p class="hint"><span>Scroll</span> to spin · <span>Click</span> to open</p>
+    </section>
+
+    <div class="progress" aria-hidden="true">
+      <span id="idx">01</span>
+      <div class="track"><i id="thumb"></i></div>
+      <span id="total">10</span>
+    </div>
+
+    <div id="listWrap"><ul id="list"></ul></div>
+
+    <aside id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true" inert>
+      <button class="close" data-close>Close ✕</button>
+      <div class="detail-inner">
+        <div class="meta"><span id="dKind"></span><i></i><span id="dYear"></span></div>
+        <h2 id="dTitle"></h2>
+        <p id="dDesc"></p>
+        <div class="stack" id="dStack"></div>
+        <div class="links" id="dLinks"></div>
+      </div>
+      <nav class="detail-nav">
+        <button id="dPrev"><small>← Prev</small><span id="dPrevName"></span></button>
+        <button id="dNext"><small>Next →</small><span id="dNextName"></span></button>
+      </nav>
+    </aside>
+
+    <aside id="about" role="dialog" aria-modal="true" aria-label="Info" aria-hidden="true" inert>
+      <button class="close" data-close>Close ✕</button>
+      <div class="about-inner">
+        <p class="eyebrow">Info</p>
+        <h2>I build games<br />and the tools<br />behind them.</h2>
+        <div class="about-cols">
+          <div>
+            <p class="eyebrow">Focus</p>
+            <p>Unity &amp; C#, ECS architecture, mobile games, game VFX, AI agents and developer tooling.</p>
+          </div>
+          <div>
+            <p class="eyebrow">Contact</p>
+            <p class="contacts">
+              <!-- The address is put together on click, so it is never in the page for scrapers. -->
+              <button class="reveal-email" data-user="kenseitheone" data-host="gmail.com">Email · show address</button>
+              <a href="https://t.me/KenseiTheOne" target="_blank" rel="noopener">Telegram @KenseiTheOne ↗</a>
+              <a href="https://github.com/KenseiTheOne" target="_blank" rel="noopener">github.com/KenseiTheOne ↗</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="cursor" aria-hidden="true"><span>View</span></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

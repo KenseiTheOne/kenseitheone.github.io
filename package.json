@@ -1,0 +1,23 @@
+{
+  "name": "kensei-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check-projects.mjs",
+    "predev": "node scripts/check-projects.mjs",
+    "prebuild": "node scripts/check-projects.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/unbounded": "^5.3.1",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
