@@ -67,7 +67,11 @@ export function createCore({ top, span, rand }) {
         c.y + w * ((c.ph - 0.5) * 1.4 + Math.sin(time * 0.7 + c.ph * 9) * 0.12),
         x * Math.sin(twist) + z * Math.cos(twist),
       );
-      d.rotation.set(w * (c.ph * 4 + time * c.spin * 0.8), twist + w * (3 + time * c.spin * 0.5), w * (1 - c.ph) * 4);
+      // Cubes in the burst rock back and forth rather than spin round: every angle is bounded, so
+      // scrolling (which moves w) turns them by the same small amount however long the page is open.
+      // (Multiplying an ever-growing time by w made them spin faster and faster.)
+      const rock = time * (0.5 + Math.abs(c.spin)) + c.ph * 9;
+      d.rotation.set(w * (c.ph * 4 + Math.sin(rock) * 1.2), twist + w * (3 + Math.sin(rock * 0.8 + 2) * 1.2), w * (1 - c.ph) * 4);
       d.scale.setScalar(1 - w * 0.3);
       d.updateMatrix();
       mesh.setMatrixAt(k, d.matrix);

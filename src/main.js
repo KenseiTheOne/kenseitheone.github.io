@@ -254,17 +254,77 @@ function setPointer(e) {
   pt.nx = (e.clientX / window.innerWidth) * 2 - 1;
   pt.ny = -(e.clientY / window.innerHeight) * 2 + 1;
 }
+// ---------- Scroll (or swipe) to close an open project ----------
+// A deliberate scroll closes the panel, like on the reference site; the hint under the panel fills up
+// as you scroll. After closing, the rest of the gesture (trackpad inertia) is swallowed, so the helix
+// doesn't jump to another card.
+const CLOSE_AT = 160; // px of wheel travel
+const close = { sum: 0, last: 0, muteUntil: 0, timer: 0 };
+const canScroll = (el, d) => (d > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0);
+function setCloseProgress(k) {
+  $('#detail').style.setProperty('--close', k.toFixed(3));
+}
+function closeByGesture() {
+  closeProject();
+  setCloseProgress(0);
+  close.sum = 0;
+  close.muteUntil = performance.now() + 450;
+}
+
 window.addEventListener(
   'wheel',
   (e) => {
+    const now = performance.now();
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (now < close.muteUntil) {
+      // Still the same gesture: keep muting until the wheel goes quiet for a moment.
+      close.muteUntil = now + 250;
+      e.preventDefault();
+      return;
+    }
+    if (state.open >= 0) {
+      const panel = $('#detail');
+      // A long description scrolls first; closing starts at its edge.
+      if (panel.contains(e.target) && canScroll(panel, d)) return;
+      e.preventDefault();
+      if (now - close.last > 400) close.sum = 0; // a new gesture starts from zero
+      close.last = now;
+      close.sum += Math.abs(d);
+      setCloseProgress(Math.min(1, close.sum / CLOSE_AT));
+      if (close.sum >= CLOSE_AT) closeByGesture();
+      // A scroll that stops short lets the hint line drain back.
+      clearTimeout(close.timer);
+      close.timer = setTimeout(() => state.open >= 0 && setCloseProgress(0), 450);
+      return;
+    }
     if (!galleryInteractive()) return;
     e.preventDefault();
-    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     state.target = clamp(state.target + d * 0.0018, -0.35, maxSlot() + 0.35);
     state.lastInput = performance.now();
   },
   { passive: false },
 );
+
+// Touch: a vertical swipe on the scene (outside the panel) closes the project.
+let swipe = null;
+window.addEventListener('pointerdown', (e) => {
+  if (state.open >= 0 && e.pointerType === 'touch' && !$('#detail').contains(e.target)) swipe = { y: e.clientY };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!swipe) return;
+  const k = Math.min(1, Math.abs(e.clientY - swipe.y) / 90);
+  setCloseProgress(k);
+  if (k >= 1) {
+    swipe = null;
+    closeByGesture();
+  }
+});
+const endSwipe = () => {
+  if (swipe) setCloseProgress(0);
+  swipe = null;
+};
+window.addEventListener('pointerup', endSwipe);
+window.addEventListener('pointercancel', endSwipe);
 
 window.addEventListener('pointerdown', (e) => {
   if (!galleryInteractive() || e.target.closest('button, a')) return;

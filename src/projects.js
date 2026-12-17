@@ -56,7 +56,7 @@ export const projects = [
     kind: 'Game',
     year: 2026,
     stack: ['C#', 'Kensei ECS', '.NET WebAssembly'],
-    desc: 'A survivors-like that runs right in the browser on .NET WebAssembly: KenseiECS pushing 20,000+ entities on screen. Play it now.',
+    desc: 'A survivors-like that runs right in the browser on .NET WebAssembly: Kensei ECS pushing 20,000+ entities on screen. Play it now.',
     repo: 'KenseiECS',
     links: [{ label: 'Play in browser', url: 'https://kenseitheone.github.io/KenseiECS/guide/demo' }],
     palette: ['#120a24', '#a35cff', '#ffcf5a'],
