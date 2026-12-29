@@ -113,8 +113,15 @@ ul { list-style: none; }
 }
 #caption .stack span { animation: chip 0.7s var(--ease) both; animation-delay: var(--d); }
 @keyframes chip { from { opacity: 0; transform: translateY(10px); } }
-.hint { margin-top: 14px; font: 400 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.hint {
+  /* The tower runs right behind this line, so it gets the same glass backing as the menu pill. */
+  display: inline-block; margin-top: 14px; padding: 7px 14px; border-radius: 99px;
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px);
+  font: 400 10px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #a9adbd;
+}
 .hint span { color: var(--fg); }
+.hint .on-touch { display: none; }
+@media (hover: none) { .hint .on-mouse { display: none; } .hint .on-touch { display: inline; } }
 
 .progress {
   position: fixed; right: var(--pad); top: 50%; transform: translateY(-50%); z-index: 20;
