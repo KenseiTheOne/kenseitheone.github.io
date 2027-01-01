@@ -12,12 +12,12 @@
     "prebuild": "node scripts/check-projects.mjs"
   },
   "dependencies": {
-    "@fontsource/inter-tight": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/unbounded": "^5.3.1",
-    "three": "^0.171.0"
+    "@fontsource/inter-tight": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/unbounded": "^6.0.1",
+    "three": "^0.188.0"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "vite": "^8.4.6"
   }
 }
